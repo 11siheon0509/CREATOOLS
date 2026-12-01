@@ -1,1 +1,192 @@
 
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무료 이미지 크기 조절 - 픽셀 변경 및 비율 유지 | CREATOOLS</title>
+<meta name="description" content="이미지의 가로와 세로 픽셀 크기를 무료로 조절하세요. 원본 비율 유지 기능과 PNG 다운로드를 지원하며 설치 없이 브라우저에서 사용할 수 있습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://11siheon0509.github.io/CREATOOLS/tools/image-resizer.html">
+<style>
+:root{--bg:#090d19;--surface:#11182a;--line:#283550;--text:#f5f7ff;--muted:#9eabc4;--purple:#8c7bff;--mint:#55dfce}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,#322b69 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;line-height:1.7}
+a{color:var(--mint)}
+.container{width:min(850px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid #ffffff18;background:#090d19dd}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:950;letter-spacing:.08em;color:var(--text);text-decoration:none;font-size:20px}
+.brand span{color:var(--mint)}
+.back{font-size:13px}
+.hero{padding:54px 0 28px}
+.kicker{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.14em}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;letter-spacing:-.04em;margin:12px 0}
+.hero p,.muted{color:var(--muted)}
+.panel,article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.panel h2,article h2{margin:0 0 8px;font-size:20px}
+.drop{display:block;border:1px dashed #52617f;border-radius:13px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;margin:16px 0}
+.drop input{display:none}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0a1120;color:var(--text);font:inherit}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:14px;padding:13px;background:#0a1120;border:1px solid var(--line);border-radius:10px;color:var(--mint);font-weight:700;font-size:14px;min-height:48px}
+.check{display:flex;align-items:center;gap:9px;color:var(--text);margin-top:14px}
+.check input{width:auto}
+.button{width:100%;margin-top:13px;padding:13px;border:0;border-radius:11px;background:linear-gradient(110deg,#7968f4,#9b78ff);color:white;font-weight:800;font:inherit;cursor:pointer}
+.button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12px;color:var(--muted)}
+li{margin:6px 0}
+footer{padding:28px 0 45px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff18;margin-top:35px}
+@media(max-width:560px){.fields{grid-template-columns:1fr}.panel,article{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="../index.html">CREA<span>TOOLS</span></a>
+<a class="back" href="../index.html">← 모든 도구 보기</a>
+</div></header>
+
+<main class="container">
+<section class="hero">
+<div class="kicker">FREE ONLINE IMAGE TOOL</div>
+<h1>무료 이미지 크기 조절</h1>
+<p>이미지의 가로와 세로 픽셀 크기를 원하는 크기로 변경하세요. 원본 비율을 유지하거나 직접 크기를 지정할 수 있습니다.</p>
+</section>
+
+<section class="panel">
+<h2>이미지 크기 조절하기</h2>
+<p class="muted">이미지를 선택한 다음 원하는 가로와 세로 크기를 입력하세요.</p>
+
+<label class="drop">📁 이미지 파일 선택
+<input id="file" type="file" accept="image/*">
+<span id="fileLabel">여기를 눌러 이미지 선택</span>
+</label>
+
+<div class="fields">
+<div><label for="width">가로 (px)</label><input id="width" type="number" min="1" max="12000" placeholder="예: 1080"></div>
+<div><label for="height">세로 (px)</label><input id="height" type="number" min="1" max="12000" placeholder="예: 1080"></div>
+</div>
+
+<label class="check"><input id="keepRatio" type="checkbox" checked> 원본 이미지 비율 유지</label>
+
+<div class="result" id="result" aria-live="polite">먼저 이미지 파일을 선택해 주세요.</div>
+<button class="button" id="resize" disabled>크기 조절 후 PNG 다운로드</button>
+<p class="note">이미지는 서버로 전송되지 않고 현재 브라우저에서 처리됩니다. 원본 파일은 변경되지 않습니다.</p>
+</section>
+
+<article>
+<h2>이미지 크기 조절 방법</h2>
+<ol>
+<li>이미지 파일 선택 버튼을 눌러 사진을 선택합니다.</li>
+<li>원하는 가로와 세로 픽셀 크기를 입력합니다.</li>
+<li>비율 유지를 원한다면 체크 상태를 그대로 둡니다.</li>
+<li>크기 조절 후 PNG 다운로드 버튼을 누릅니다.</li>
+</ol>
+</article>
+
+<article>
+<h2>이미지 크기 조절이란?</h2>
+<p class="muted">이미지 크기 조절은 사진이나 그림의 가로·세로 픽셀 수를 변경하는 작업입니다. 웹사이트에 올릴 이미지나 SNS 게시물의 크기를 맞출 때 활용할 수 있습니다.</p>
+<h3>비율 유지 기능</h3>
+<p class="muted">비율 유지를 선택하면 가로 또는 세로 크기를 변경할 때 원본 이미지의 가로세로 비율에 맞춰 다른 값도 자동으로 바뀝니다.</p>
+</article>
+
+<article>
+<h2>자주 묻는 질문</h2>
+<h3>이미지 크기 조절은 무료인가요?</h3>
+<p class="muted">네. CREATOOLS에서 무료로 이용할 수 있습니다.</p>
+<h3>이미지가 서버에 업로드되나요?</h3>
+<p class="muted">아니요. 이 페이지의 이미지 처리는 브라우저 안에서 진행됩니다.</p>
+<h3>비율 유지를 해제할 수 있나요?</h3>
+<p class="muted">네. 비율 유지 체크를 해제하면 가로와 세로를 각각 직접 입력할 수 있습니다.</p>
+<h3>다운로드 형식은 무엇인가요?</h3>
+<p class="muted">현재 PNG 형식으로 다운로드됩니다.</p>
+</article>
+
+<article>
+<h2>다른 무료 도구</h2>
+<ul>
+<li><a href="image-converter.html">이미지 형식 변환</a></li>
+<li><a href="../index.html#compress-tool">이미지 압축</a></li>
+<li><a href="../index.html#ratio-tool">이미지 비율 계산기</a></li>
+<li><a href="../index.html#color-tool">색상 팔레트 생성</a></li>
+</ul>
+</article>
+</main>
+
+<footer><div class="container">© 2026 CREATOOLS · 무료 온라인 크리에이터 도구</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let image=null,ratio=1,name='image';
+
+$('file').addEventListener('change',e=>{
+ const f=e.target.files[0];
+ image=null;
+ $('resize').disabled=true;
+ if(!f){$('result').textContent='먼저 이미지 파일을 선택해 주세요.';return}
+ if(!f.type.startsWith('image/')){$('result').textContent='이미지 파일을 선택해 주세요.';return}
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{
+  image=img;
+  ratio=img.naturalWidth/img.naturalHeight;
+  name=f.name.replace(/\.[^.]+$/,'')||'image';
+  $('width').value=img.naturalWidth;
+  $('height').value=img.naturalHeight;
+  $('fileLabel').textContent=f.name;
+  $('result').textContent=`원본 크기: ${img.naturalWidth} × ${img.naturalHeight} px`;
+  $('resize').disabled=false;
+  URL.revokeObjectURL(url);
+ };
+ img.onerror=()=>{
+  $('result').textContent='이미지를 읽을 수 없습니다.';
+  URL.revokeObjectURL(url);
+ };
+ img.src=url;
+});
+
+$('width').addEventListener('input',()=>{
+ if(image&&$('keepRatio').checked){
+  const w=Number($('width').value);
+  if(w>0)$('height').value=Math.max(1,Math.round(w/ratio));
+ }
+});
+
+$('height').addEventListener('input',()=>{
+ if(image&&$('keepRatio').checked){
+  const h=Number($('height').value);
+  if(h>0)$('width').value=Math.max(1,Math.round(h*ratio));
+ }
+});
+
+$('resize').addEventListener('click',()=>{
+ if(!image)return;
+ const w=Math.floor(Number($('width').value));
+ const h=Math.floor(Number($('height').value));
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1||w>12000||h>12000){
+  $('result').textContent='가로와 세로는 1~12000 사이의 숫자로 입력해 주세요.';
+  return;
+ }
+ const canvas=document.createElement('canvas');
+ canvas.width=w;
+ canvas.height=h;
+ const ctx=canvas.getContext('2d');
+ ctx.drawImage(image,0,0,w,h);
+ canvas.toBlob(blob=>{
+  if(!blob){$('result').textContent='이미지를 변환하지 못했습니다.';return}
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`${name}_${w}x${h}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('result').textContent=`완료! ${w} × ${h} px · ${(blob.size/1024/1024).toFixed(2)} MB · PNG`;
+ },'image/png');
+});
+</script>
+</body>
+</html>
+
